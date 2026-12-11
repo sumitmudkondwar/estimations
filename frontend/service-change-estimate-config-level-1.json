@@ -1,0 +1,93 @@
+{
+  "baseRomPersonDays": 5,
+  "confidenceBandPercent": 50,
+  "lowerRangePercent": 50,
+  "upperRangePercent": 50,
+  "defaults": {
+    "impactedServices": "1-2",
+    "integrationComplexity": "None",
+    "securityComplexity": "None",
+    "changeType": "Config-only",
+    "testingComplexity": "Low",
+    "thirdPartyComplexity": "None",
+    "numberOfEngineers": 1
+  },
+  "deliveryPlanning": {
+    "numberOfEngineersLabel": "Number Of Engineers",
+    "defaultNumberOfEngineers": 1,
+    "minNumberOfEngineers": 1,
+    "sprintFormula": "number_of_sprints = total_person_days / number_of_engineers"
+  },
+  "factors": {
+    "impactedServices": {
+      "label": "Number Of Impacted Services",
+      "options": {
+        "1-2": 0,
+        "3-5": 10,
+        "6+": 20
+      }
+    },
+    "integrationComplexity": {
+      "label": "Integration Complexity",
+      "options": {
+        "None": 0,
+        "1 downstream": 0,
+        "2+ downstream": 10
+      }
+    },
+    "securityComplexity": {
+      "label": "Security Complexity",
+      "options": {
+        "None": 0,
+        "Low": 0,
+        "Medium": 5,
+        "High": 10
+      }
+    },
+    "changeType": {
+      "label": "Change Type",
+      "options": {
+        "Config-only": 0,
+        "Minor code": 0,
+        "New capability": 25
+      }
+    },
+    "testingComplexity": {
+      "label": "Testing Complexity",
+      "options": {
+        "Low": 5,
+        "Medium": 15,
+        "High": 75,
+        "Very High": 90
+      }
+    },
+    "thirdPartyComplexity": {
+      "label": "Third Party Complexity",
+      "options": {
+        "None": 0,
+        "Small": 5,
+        "Medium": 5,
+        "Large": 25
+      }
+    }
+  },
+  "principles": [
+    "Base Level 1 uses the calibrated Service model from Level 0 and is refined by Work Breakdown Structure service count.",
+    "Service factors keep minor-code and low-testing changes light while increasing the distinction between medium, high, and very high testing effort.",
+    "Final Level 1 is expressed as total person-days with a configured lower and upper confidence range."
+  ],
+  "sanityCheckExample": {
+    "description": "Example initiative cross-check",
+    "inputs": {
+      "impactedServices": "6+",
+      "integrationComplexity": "2+ downstream",
+      "securityComplexity": "High",
+      "changeType": "New capability",
+      "testingComplexity": "Medium",
+      "thirdPartyComplexity": "Medium"
+    },
+    "expectedRomPersonDays": 70,
+    "expectedRangeMin": 35,
+    "expectedRangeMax": 105
+  }
+}

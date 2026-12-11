@@ -1,0 +1,137 @@
+{
+  "baseRomPersonDays": 5,
+  "confidenceBandPercent": 50,
+  "lowerRangePercent": 50,
+  "upperRangePercent": 100,
+  "defaults": {
+    "impactedServices": 1,
+    "integrationComplexity": "None",
+    "securityComplexity": "None",
+    "changeType": "Config-only",
+    "thirdPartyComplexity": "None",
+    "numberOfEngineers": 1,
+    "screenCounts": {
+      "Low": 1,
+      "Medium": 0,
+      "High": 0,
+      "Very High": 0
+    }
+  },
+  "deliveryPlanning": {
+    "numberOfEngineersLabel": "Number Of Engineers",
+    "defaultNumberOfEngineers": 1,
+    "minNumberOfEngineers": 1,
+    "sprintFormula": "number_of_sprints = total_person_days / number_of_engineers"
+  },
+  "factors": {
+    "impactedServices": {
+      "label": "Number Of Impacted Services",
+      "inputType": "number",
+      "min": 1,
+      "step": 1,
+      "selectionResolver": "serviceCountBand",
+      "options": {
+        "1-2": 0,
+        "3-5": 10,
+        "6+": 20
+      }
+    },
+    "integrationComplexity": {
+      "label": "Integration Complexity",
+      "options": {
+        "None": 0,
+        "1 downstream": 0,
+        "2+ downstream": 10
+      }
+    },
+    "securityComplexity": {
+      "label": "Security Complexity",
+      "options": {
+        "None": 0,
+        "Low": 0,
+        "Medium": 5,
+        "High": 10
+      }
+    },
+    "changeType": {
+      "label": "Change Type",
+      "options": {
+        "Config-only": 0,
+        "Minor code": 0,
+        "New capability": 25
+      }
+    },
+    "thirdPartyComplexity": {
+      "label": "Third Party Complexity",
+      "options": {
+        "None": 0,
+        "Small": 5,
+        "Medium": 5,
+        "Large": 25
+      }
+    }
+  },
+  "principles": [
+    "Base Level 0 represents a very small service change and grows using additive service, integration, security, change type, testing, and third party factors.",
+    "Service factors keep minor-code and low-testing changes light while increasing the distinction between medium, high, and very high testing effort.",
+    "Final Level 0 is expressed as total person-days with a configured lower and upper confidence range.",
+    "Counts are entered by Low, Medium, High and Very High complexity. The complexity adjustment is a count-weighted average."
+  ],
+  "complexityCountsArea": "service",
+  "screenComplexityAdjustments": {
+    "Low": 5,
+    "Medium": 15,
+    "High": 75,
+    "Very High": 90
+  },
+  "inputs": [
+    {
+      "key": "screenCounts",
+      "label": "Service Complexity",
+      "type": "screenCounts",
+      "totalLabel": "Total services"
+    },
+    {
+      "key": "integrationComplexity",
+      "label": "Integration Complexity",
+      "type": "select",
+      "options": [
+        "None",
+        "1 downstream",
+        "2+ downstream"
+      ]
+    },
+    {
+      "key": "securityComplexity",
+      "label": "Security Complexity",
+      "type": "select",
+      "options": [
+        "None",
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    {
+      "key": "changeType",
+      "label": "Change Type",
+      "type": "select",
+      "options": [
+        "Config-only",
+        "Minor code",
+        "New capability"
+      ]
+    },
+    {
+      "key": "thirdPartyComplexity",
+      "label": "Third Party Complexity",
+      "type": "select",
+      "options": [
+        "None",
+        "Small",
+        "Medium",
+        "Large"
+      ]
+    }
+  ]
+}

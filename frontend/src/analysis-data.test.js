@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {buildAnalysis} from './analysis-data.js';
+const record=(id,level,pd,name='Example',feature='Feature',area='native',size='4')=>({id,changeName:name,featureName:feature,estimateLevel:level,payload:{[area]:{formData:{nativeScreens:size},estimate:{totalPersonDays:pd}}}});
+const actual=(id,pd,name='Example',feature='Feature')=>({id,changeName:name,featureName:feature,technology:'Native',numberOfPersonDays:pd});
+const d=buildAnalysis([record('a','Level 0',100),record('b','Level 1',120),record('c','Level 2',80)],[actual('x','100')]);
+assert.equal(d.phases.length,3);assert.equal(d.comparisons.length,3);assert.equal(d.accuracy[0].bias,0);assert.equal(d.accuracy[2].bias,25);assert.equal(d.rows[0].size,4);
+assert.equal(buildAnalysis([record('a','Level 0',100),record('b','Level 1',50,'Option 1'),record('c','Level 1',60,'Option 2')],[]).phases.length,0);
+assert.equal(buildAnalysis([record('a','Level 0',100)],[actual('x','')]).comparisons.length,0);
+assert.equal(buildAnalysis([record('a','Level 0',100)],[{...actual('x',50),linkedEstimateId:'missing'}]).comparisons.length,0);
+assert.equal(buildAnalysis([record('a','Level 0',0)],[actual('x',50)]).accuracy[0].bias,null);
+assert.equal(buildAnalysis([record('a','Level 0',100,'Example','Feature','native','1-2')],[]).rows[0].size,null);
+assert.equal(buildAnalysis([record('a','Level 0',100)],[actual('x',50),actual('y',60)]).comparisons.length,0);
+console.log('Analysis checks passed');

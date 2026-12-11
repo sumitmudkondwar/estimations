@@ -1,0 +1,100 @@
+{
+  "baseRomPersonDays": 30,
+  "confidenceBandPercent": 50,
+  "lowerRangePercent": 50,
+  "upperRangePercent": 50,
+  "defaults": {
+    "impactedServices": "1-2",
+    "integrationComplexity": "None",
+    "securityComplexity": "Low",
+    "changeType": "Config-only",
+    "testingComplexity": "Low",
+    "deliveryAcceleration": "None",
+    "thirdPartyComplexity": "None",
+    "numberOfEngineers": 1
+  },
+  "deliveryPlanning": {
+    "numberOfEngineersLabel": "Number Of Engineers",
+    "defaultNumberOfEngineers": 1,
+    "minNumberOfEngineers": 1,
+    "sprintFormula": "number_of_sprints = total_person_days / number_of_engineers"
+  },
+  "factors": {
+    "impactedServices": {
+      "label": "Number Of Impacted Services",
+      "options": {
+        "1-2": 0,
+        "3-5": 15,
+        "6+": 30
+      }
+    },
+    "integrationComplexity": {
+      "label": "Integration Complexity",
+      "options": {
+        "None": 0,
+        "1 downstream": 10,
+        "2+ downstream": 20
+      }
+    },
+    "securityComplexity": {
+      "label": "Security Complexity",
+      "options": {
+        "Low": 0,
+        "Medium": 10,
+        "High": 20
+      }
+    },
+    "changeType": {
+      "label": "Change Type",
+      "options": {
+        "Config-only": 0,
+        "Minor code": 10,
+        "New capability": 20
+      }
+    },
+    "testingComplexity": {
+      "label": "Testing Complexity",
+      "options": {
+        "Low": 0,
+        "Medium": 10,
+        "High": 15
+      }
+    },
+    "thirdPartyComplexity": {
+      "label": "Third Party Complexity",
+      "options": {
+        "None": 0,
+        "Small": 10,
+        "Medium": 30,
+        "Large": 50
+      }
+    },
+    "deliveryAcceleration": {
+      "label": "Delivery Acceleration Assumed",
+      "options": {
+        "None": 0,
+        "Standard tooling": -5,
+        "GenAI enabled": -10
+      }
+    }
+  },
+  "principles": [
+    "Base Level 0 represents 1-2 services, a minor code change, low security, and a single team with minimal integration.",
+    "Additive factors adjust the base Level 0 to create a Level 0 estimate.",
+    "Final Level 0 is expressed as total person-days with a configured lower and upper confidence range."
+  ],
+  "sanityCheckExample": {
+    "description": "Example initiative cross-check",
+    "inputs": {
+      "impactedServices": "6+",
+      "integrationComplexity": "2+ downstream",
+      "securityComplexity": "High",
+      "changeType": "New capability",
+      "testingComplexity": "Medium",
+      "deliveryAcceleration": "GenAI enabled"
+    },
+    "expectedRomPersonDays": 120,
+    "expectedRangeMin": 60,
+    "expectedRangeMax": 180
+  }
+}

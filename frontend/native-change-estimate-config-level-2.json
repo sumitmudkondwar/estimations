@@ -1,0 +1,82 @@
+{
+  "baseRomPersonDays": 30,
+  "confidenceBandPercent": 100,
+  "lowerRangePercent": 50,
+  "upperRangePercent": 50,
+  "defaults": {
+    "nativeScreens": "1-2",
+    "screenComplexity": "Low (Minor Changes / Reuse)",
+    "useCaseComplexity": "None / Minimal",
+    "platformScope": "Single Platform (iOS Or Android)",
+    "testingReleaseComplexity": "Low (Happy Path, Limited Regression)",
+    "deliveryAcceleration": "None",
+    "numberOfEngineers": 1
+  },
+  "deliveryPlanning": {
+    "numberOfEngineersLabel": "Number Of Engineers",
+    "defaultNumberOfEngineers": 1,
+    "minNumberOfEngineers": 1,
+    "sprintFormula": "number_of_sprints = total_person_days / number_of_engineers"
+  },
+  "factors": {
+    "nativeScreens": {
+      "label": "Number Of Native Screens",
+      "type": "additive",
+      "options": {
+        "1-2": 0,
+        "3-5": 20,
+        "6-10": 40,
+        "10+": 70
+      }
+    },
+    "screenComplexity": {
+      "label": "Screen Complexity (Overall)",
+      "type": "additive",
+      "options": {
+        "Low (Minor Changes / Reuse)": 0,
+        "Medium (New Screens, Standard Flows)": 20,
+        "High (Complex UI Logic, Accessibility, Analytics)": 40
+      }
+    },
+    "useCaseComplexity": {
+      "label": "Use Case / Business Logic Complexity",
+      "type": "additive",
+      "options": {
+        "None / Minimal": 0,
+        "Moderate": 15,
+        "High": 30
+      }
+    },
+    "platformScope": {
+      "label": "Platform Scope",
+      "type": "multiplier",
+      "options": {
+        "Single Platform (iOS Or Android)": 1,
+        "Dual Platform (iOS And Android)": 1.6
+      }
+    },
+    "testingReleaseComplexity": {
+      "label": "Testing & Release Complexity",
+      "type": "additive",
+      "options": {
+        "Low (Happy Path, Limited Regression)": 0,
+        "Medium (Multi Feature Regression)": 20,
+        "High (Env Constraints, Integration, Accessibility)": 35
+      }
+    },
+    "deliveryAcceleration": {
+      "label": "Delivery Acceleration Assumed",
+      "type": "additive",
+      "options": {
+        "None": 0,
+        "Standard Reuse / Tooling": -10,
+        "GenAI Enabled": -15
+      }
+    }
+  },
+  "principles": [
+    "Base Level 0 represents 1-2 screens, a single platform, low complexity, and minimal testing.",
+    "Additive factors adjust the base Level 0 before platform multiplier is applied.",
+    "Final Level 0 is expressed as total person-days with a configured lower and upper confidence range."
+  ]
+}

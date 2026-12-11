@@ -1,0 +1,83 @@
+{
+  "baseRomPersonDays": 35,
+  "confidenceBandPercent": 50,
+  "lowerRangePercent": 50,
+  "upperRangePercent": 50,
+  "defaults": {
+    "reactScreens": "1-3",
+    "screenComplexity": "Low (Simple Forms, Limited Validation)",
+    "integrationComplexity": "None / Stubs Only",
+    "flowComplexity": "Linear (Happy Path)",
+    "testingReleaseComplexity": "Low (Basic Regression)",
+    "deliveryAcceleration": "None",
+    "numberOfEngineers": 1
+  },
+  "deliveryPlanning": {
+    "numberOfEngineersLabel": "Number Of Engineers",
+    "defaultNumberOfEngineers": 1,
+    "minNumberOfEngineers": 1,
+    "sprintFormula": "number_of_sprints = level_0_person_day_range / number_of_engineers"
+  },
+  "factors": {
+    "reactScreens": {
+      "label": "Number Of React Screens",
+      "type": "additive",
+      "options": {
+        "1-3": 0,
+        "4-8": 25,
+        "9-15": 50,
+        "15+": 80
+      }
+    },
+    "screenComplexity": {
+      "label": "Screen Complexity (Overall)",
+      "type": "additive",
+      "options": {
+        "Low (Simple Forms, Limited Validation)": 0,
+        "Medium (Multiple Validations, Conditional Rendering)": 25,
+        "High (Complex Flows, Error Handling, Analytics, Accessibility)": 45
+      }
+    },
+    "integrationComplexity": {
+      "label": "Integration Complexity",
+      "type": "additive",
+      "options": {
+        "None / Stubs Only": 0,
+        "Moderate (1-2 APIs / Graph Queries)": 20,
+        "High (Multiple APIs, Graph Dependency, Complex Payloads)": 40
+      }
+    },
+    "flowComplexity": {
+      "label": "Flow / Journey Complexity",
+      "type": "additive",
+      "options": {
+        "Linear (Happy Path)": 0,
+        "Branching (Conditions, Partial Paths)": 20,
+        "Highly Conditional (Many Edge Cases, Edit-And-Return Flows)": 35
+      }
+    },
+    "testingReleaseComplexity": {
+      "label": "Testing & Release Complexity",
+      "type": "additive",
+      "options": {
+        "Low (Basic Regression)": 0,
+        "Medium (Cross-Journey, Automation)": 25,
+        "High (RTL, Heavy Dependency On ST/SIT Readiness)": 40
+      }
+    },
+    "deliveryAcceleration": {
+      "label": "Delivery Acceleration Assumed",
+      "type": "additive",
+      "options": {
+        "None": 0,
+        "Standard Reuse / Automation": -10,
+        "GenAI Enabled": -20
+      }
+    }
+  },
+  "principles": [
+    "Base Level 0 represents a small React change, a few screens, and minimal testing and integration.",
+    "Additive factors adjust the base Level 0 to create a React Level 0 estimate.",
+    "Final Level 0 is expressed as total person-days with a configured lower and upper confidence range."
+  ]
+}

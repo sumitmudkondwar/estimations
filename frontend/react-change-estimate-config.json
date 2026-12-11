@@ -1,0 +1,120 @@
+{
+  "baseRomPersonDays": 35,
+  "calculatorType": "reactLevel0Calibrated",
+  "confidenceBandPercent": 50,
+  "lowerRangePercent": 50,
+  "upperRangePercent": 100,
+  "defaults": {
+    "integrationComplexity": "None / Stubs Only",
+    "flowComplexity": "Linear (Happy Path)",
+    "testingReleaseComplexity": "Low (Basic Regression)",
+    "numberOfEngineers": 1,
+    "screenCounts": {
+      "Low": 4,
+      "Medium": 0,
+      "High": 0,
+      "Very High": 0
+    }
+  },
+  "deliveryPlanning": {
+    "numberOfEngineersLabel": "Number Of Engineers",
+    "defaultNumberOfEngineers": 1,
+    "minNumberOfEngineers": 1,
+    "sprintFormula": "number_of_sprints = level_0_person_day_range / number_of_engineers"
+  },
+  "inputs": [
+    {
+      "label": "Screen Complexity",
+      "type": "screenCounts",
+      "key": "screenCounts"
+    },
+    {
+      "key": "integrationComplexity",
+      "label": "Integration Complexity",
+      "type": "select",
+      "options": [
+        "None / Stubs Only",
+        "Moderate (1-2 APIs / Graph Queries)",
+        "High (Multiple APIs, Graph Dependency, Complex Payloads)"
+      ]
+    },
+    {
+      "key": "flowComplexity",
+      "label": "Flow / Journey Complexity",
+      "type": "select",
+      "options": [
+        "Linear (Happy Path)",
+        "Branching (Conditions, Partial Paths)",
+        "Highly Conditional (Many Edge Cases, Edit-And-Return Flows)"
+      ]
+    },
+    {
+      "key": "testingReleaseComplexity",
+      "label": "Testing & Release Complexity",
+      "type": "select",
+      "options": [
+        "Low (Basic Regression)",
+        "Medium (Cross-Journey, Automation)",
+        "High (RTL, Heavy Dependency On ST/SIT Readiness)"
+      ]
+    }
+  ],
+  "screenCountEffort": {
+    "label": "React Screen Count",
+    "includedScreens": 3,
+    "bands": [
+      {
+        "from": 4,
+        "to": 15,
+        "daysPerScreen": 5
+      },
+      {
+        "from": 16,
+        "daysPerScreen": 2.6667
+      }
+    ]
+  },
+  "factors": {
+    "integrationComplexity": {
+      "label": "Integration Complexity",
+      "type": "additive",
+      "options": {
+        "None / Stubs Only": 0,
+        "Moderate (1-2 APIs / Graph Queries)": 15,
+        "High (Multiple APIs, Graph Dependency, Complex Payloads)": 40
+      }
+    },
+    "flowComplexity": {
+      "label": "Flow / Journey Complexity",
+      "type": "additive",
+      "options": {
+        "Linear (Happy Path)": 0,
+        "Branching (Conditions, Partial Paths)": 20,
+        "Highly Conditional (Many Edge Cases, Edit-And-Return Flows)": 35
+      }
+    },
+    "testingReleaseComplexity": {
+      "label": "Testing & Release Complexity",
+      "type": "additive",
+      "options": {
+        "Low (Basic Regression)": 0,
+        "Medium (Cross-Journey, Automation)": 10,
+        "High (RTL, Heavy Dependency On ST/SIT Readiness)": 30
+      }
+    }
+  },
+  "principles": [
+    "Base Level 0 represents up to three React screens, low complexity, and minimal testing and integration.",
+    "Total screens is the sum of Low, Medium, High and Very High counts, using progressive screen-count bands.",
+    "Additive factors adjust the base Level 0 to create a React Level 0 estimate.",
+    "Saved estimates are referenced through Quality Review when comparing this React estimate with prior work.",
+    "Final Level 0 is expressed as total person-days with a configured lower and upper confidence range.",
+    "Screen complexity adds the count-weighted average of Low 0, Medium 15, High 45 and Very High 75 person-days."
+  ],
+  "screenComplexityAdjustments": {
+    "Low": 0,
+    "Medium": 15,
+    "High": 45,
+    "Very High": 75
+  }
+}

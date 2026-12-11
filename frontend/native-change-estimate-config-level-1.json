@@ -1,0 +1,124 @@
+{
+  "baseRomPersonDays": 30,
+  "calculatorType": "nativeLevel0Calibrated",
+  "confidenceBandPercent": 50,
+  "lowerRangePercent": 50,
+  "upperRangePercent": 50,
+  "defaults": {
+    "nativeScreens": 3,
+    "screenComplexity": "Low (Minor Changes / Reuse)",
+    "useCaseComplexity": "None / Minimal",
+    "platformScope": "Single Platform (iOS Or Android)",
+    "testingReleaseComplexity": "Low (Happy Path, Limited Regression)",
+    "numberOfEngineers": 4
+  },
+  "deliveryPlanning": {
+    "numberOfEngineersLabel": "Number Of Engineers",
+    "defaultNumberOfEngineers": 4,
+    "minNumberOfEngineers": 1,
+    "sprintFormula": "duration_days = total_person_days / number_of_engineers; sprints = duration_days / 10"
+  },
+  "inputs": [
+    {
+      "key": "screenComplexity",
+      "label": "Screen Complexity (Overall)",
+      "type": "select",
+      "options": [
+        "Low (Minor Changes / Reuse)",
+        "Medium (New Screens, Standard Flows)",
+        "High (Complex UI Logic, Accessibility, Analytics)"
+      ]
+    },
+    {
+      "key": "useCaseComplexity",
+      "label": "Use Case / Business Logic Complexity",
+      "type": "select",
+      "options": [
+        "None / Minimal",
+        "Moderate",
+        "High"
+      ]
+    },
+    {
+      "key": "platformScope",
+      "label": "Platform Scope",
+      "type": "select",
+      "options": [
+        "Single Platform (iOS Or Android)",
+        "Dual Platform (iOS And Android)"
+      ]
+    },
+    {
+      "key": "testingReleaseComplexity",
+      "label": "Testing & Release Complexity",
+      "type": "select",
+      "options": [
+        "Low (Happy Path, Limited Regression)",
+        "Medium (Multi Feature Regression)",
+        "High (Env Constraints, Integration, Accessibility)"
+      ]
+    }
+  ],
+  "screenCountEffort": {
+    "label": "Native Screen Count",
+    "includedScreens": 2,
+    "bands": [
+      {
+        "from": 3,
+        "to": 5,
+        "daysPerScreen": 10
+      },
+      {
+        "from": 6,
+        "to": 10,
+        "daysPerScreen": 20
+      },
+      {
+        "from": 11,
+        "daysPerScreen": 25
+      }
+    ]
+  },
+  "factors": {
+    "screenComplexity": {
+      "label": "Screen Complexity (Overall)",
+      "type": "additive",
+      "options": {
+        "Low (Minor Changes / Reuse)": 0,
+        "Medium (New Screens, Standard Flows)": 35,
+        "High (Complex UI Logic, Accessibility, Analytics)": 80
+      }
+    },
+    "useCaseComplexity": {
+      "label": "Use Case / Business Logic Complexity",
+      "type": "additive",
+      "options": {
+        "None / Minimal": 0,
+        "Moderate": 60,
+        "High": 120
+      }
+    },
+    "platformScope": {
+      "label": "Platform Scope",
+      "type": "multiplier",
+      "options": {
+        "Single Platform (iOS Or Android)": 1,
+        "Dual Platform (iOS And Android)": 1.1
+      }
+    },
+    "testingReleaseComplexity": {
+      "label": "Testing & Release Complexity",
+      "type": "additive",
+      "options": {
+        "Low (Happy Path, Limited Regression)": 0,
+        "Medium (Multi Feature Regression)": 15,
+        "High (Env Constraints, Integration, Accessibility)": 200
+      }
+    }
+  },
+  "principles": [
+    "Native Level 1 and Level 2 use actual screen count rather than broad screen buckets.",
+    "The model scales larger and higher-complexity Native changes using screen, platform, use case, and testing factors.",
+    "Final output is expressed as person-days, duration, sprints, and confidence range."
+  ]
+}

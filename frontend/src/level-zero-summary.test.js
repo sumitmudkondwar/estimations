@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {combineTechnologyEffort} from './level-zero-summary.js';
+const row=(pd,min,max)=>({result:{totalPersonDays:pd,rangeMin:min,rangeMax:max},stale:false});
+assert.deepEqual(combineTechnologyEffort([row(10,5,20)]),{totalPersonDays:10,rangeMin:5,rangeMax:20,technologyCount:1});
+assert.deepEqual(combineTechnologyEffort([row(10,5,20),row(40,20,80),row(40,20,80)]),{totalPersonDays:90,rangeMin:45,rangeMax:180,technologyCount:3});
+assert.equal(combineTechnologyEffort([row(10,5,20),{result:null,stale:true}]),null);
+assert.equal(combineTechnologyEffort([{...row(10,5,20),stale:true}]),null);
+assert.equal(combineTechnologyEffort([]),null);
+assert.equal(combineTechnologyEffort([row(NaN,5,20)]),null);
+assert.equal(combineTechnologyEffort([row(.1,.05,.2),row(.2,.1,.4)]).totalPersonDays,.3);
+assert.equal(combineTechnologyEffort([row(10,5,20),row(40,20,80)].filter((_,i)=>i===0)).totalPersonDays,10);
+console.log('Level 0 checks passed: single/multiple technologies, partial and stale totals, empty scope, invalid values and rounding.');

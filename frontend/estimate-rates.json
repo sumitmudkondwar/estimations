@@ -1,0 +1,27 @@
+{
+  "newScreen": {
+    "label": "New Screen",
+    "hoursPerUnit": 24,
+    "dayRate": 650
+  },
+  "modifyScreen": {
+    "label": "Modify Existing Screen",
+    "hoursPerUnit": 12,
+    "dayRate": 650
+  },
+  "newService": {
+    "label": "New Service",
+    "hoursPerUnit": 32,
+    "dayRate": 750
+  },
+  "modifyService": {
+    "label": "Modify Existing Service",
+    "hoursPerUnit": 16,
+    "dayRate": 750
+  },
+  "sorIntegration": {
+    "label": "Integration Point to SOR",
+    "hoursPerUnit": 20,
+    "dayRate": 800
+  }
+}
